@@ -4,36 +4,31 @@
 <head>
    <meta charset="UTF-8">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>Thanksgiving Turkey | CSS Live Demo</title>
-  <link rel="stylesheet" href="styles.css">
-
-
-    <link rel="stylesheet" href="style.css">
-
+   <title>Pikachu Thunderbolt | CSS Demo</title>
+   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-   <div class="cartoon">
-      <div class="tail"></div>
-      <div class="tail"></div>
-      <div class="tail"></div>
-      <div class="tail"></div>
-      <div class="tail"></div>
-      <div class="tail"></div>
-      <div class="tail"></div>
-      <div class="tail"></div>
-      <div class="tail"></div>
-      <div class="tail"></div>
-      <div class="tail"></div>
-      <div class="tail"></div>
-      <div class="tail"></div>
+
+   <h1>Totally Pikachu</h1>
+
+   <div class="cartoon" id="pikachu">
+      <div class="lightning-fx">
+         <div class="bolt b1"></div>
+         <div class="bolt b2"></div>
+         <div class="bolt b3"></div>
+         <div class="bolt b4"></div>
+      </div>
+
+      <div class="pika-tail"></div>
       <div class="leg"></div>
       <div class="leg"></div>
       <div class="body"></div>
       <div class="wing"></div>
       <div class="wing"></div>
-      <div class="hat-top"></div>
-      <div class="hat-bottom"></div>
+      <div class="ear"></div>
+      <div class="ear"></div>
+
       <div class="head">
          <div class="eye"></div>
          <div class="beak"></div>
@@ -41,21 +36,30 @@
       </div>
    </div>
 
-   <h1>Shaggy from scooby doo</h1>
+   <script>
+      const pikachu = document.getElementById('pikachu');
 
+      // Replace 'pika-zap.mp3' with the exact filename/extension you saved
+      const zapSound = new Audio('https://codehs.com/uploads/79aa7618d590ba4251dfd16f8ff75a5b');
 
+      function triggerShock() {
+         // Reset animations so rapid clicks replay cleanly
+         pikachu.classList.remove('shocking');
+         document.body.classList.remove('flash-bg');
 
+         // Force browser reflow
+         void pikachu.offsetWidth;
 
+         // Trigger lightning, shake, and background flash
+         pikachu.classList.add('shocking');
+         document.body.classList.add('flash-bg');
 
+         // Play your audio file from the start
+         zapSound.currentTime = 0;
+         zapSound.play().catch(() => {});
+      }
 
-
-
-
-
-
-
-
-
+      pikachu.addEventListener('click', triggerShock);
+   </script>
 </body>
-
 </html>
